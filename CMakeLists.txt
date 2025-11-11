@@ -65,6 +65,7 @@ endif()
 # dia.cpp library sources
 set(DIA_SOURCES
     src/dia.cpp
+    src/dia_gguf.cpp
     src/dia_model.cpp
     src/dia_ops.cpp
     src/dia_attention.cpp

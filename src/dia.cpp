@@ -13,6 +13,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdarg.h>
+
+// Forward declaration of GGUF loader
+extern dia_model_t* dia_gguf_load(const char* path);
 
 // Thread-local error message
 static __thread char g_error_msg[256] = {0};
@@ -37,9 +41,20 @@ dia_model_t* dia_load_model(const char* path) {
         return NULL;
     }
 
-    // TODO: Implement GGUF loading
-    dia_set_error("Model loading not yet implemented");
-    return NULL;
+    printf("Loading DIA model from: %s\n", path);
+
+    // Load GGUF file
+    dia_model_t* model = dia_gguf_load(path);
+    if (!model) {
+        dia_set_error("Failed to load GGUF model");
+        return NULL;
+    }
+
+    // TODO: Load DAC codec (separate file)
+    // model->dac = dia_dac_load("dac_44khz.gguf");
+
+    printf("Model loaded successfully\n");
+    return model;
 }
 
 void dia_free_model(dia_model_t* model) {

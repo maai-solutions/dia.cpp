@@ -1,0 +1,13 @@
+# Requirements for DIA model conversion scripts
+
+# Core dependencies
+torch>=2.0.0
+numpy>=1.24.0
+gguf>=0.1.0
+
+# Model loading
+safetensors>=0.4.0
+huggingface-hub>=0.20.0
+
+# DAC audio codec
+descript-audio-codec>=1.0.0

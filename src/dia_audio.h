@@ -1,5 +1,8 @@
 /**
  * dia_audio.h - Audio utilities (delay patterns, resampling)
+ *
+ * Copyright (c) 2025 dia.cpp contributors
+ * Licensed under the Apache License 2.0
  */
 
 #ifndef DIA_AUDIO_H
@@ -7,6 +10,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -65,6 +69,22 @@ int dia_resample_audio(
     size_t* output_len,
     int32_t output_rate
 );
+
+/**
+ * Get the effective timestep for a channel given the delay pattern
+ * @param delayed_timestep Position in delayed sequence
+ * @param channel Channel index (0-8)
+ * @return Effective timestep, or -1 if position is padding
+ */
+int32_t dia_get_channel_timestep(int32_t delayed_timestep, int32_t channel);
+
+/**
+ * Check if a position in the delayed sequence is valid (not padding)
+ * @param delayed_timestep Position in delayed sequence
+ * @param channel Channel index (0-8)
+ * @return true if valid, false if padding
+ */
+bool dia_is_valid_position(int32_t delayed_timestep, int32_t channel);
 
 #ifdef __cplusplus
 }
